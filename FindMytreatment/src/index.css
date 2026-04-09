@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0057b8;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #003d82;
+  --color-secondary: #10b981;
+  --color-accent: #f59e0b;
+  --color-surface: #f1f5f9;
+  --color-surface-card: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  --font-manrope: "Manrope", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,87,184,.10), 0 2px 6px rgba(0,87,184,.06);
+  --shadow-lg: 0 12px 40px rgba(0,87,184,.15), 0 4px 12px rgba(0,87,184,.08);
+  --shadow-xl: 0 20px 60px rgba(0,87,184,.18), 0 8px 24px rgba(0,87,184,.10);
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  --animate-fadeIn: fadeIn 0.25s ease-out;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-inter bg-surface text-text antialiased leading-[1.6];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-manrope leading-tight tracking-[-0.02em];
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-primary-light text-white font-manrope font-bold rounded-full px-8 py-3 text-sm tracking-wide shadow-[0_4px_16px_rgba(0,87,184,0.3)] cursor-pointer transition-all duration-200 border-none inline-flex items-center justify-center;
+  }
+  .btn-primary:hover {
+    @apply -translate-y-[1px] shadow-[0_8px_24px_rgba(0,87,184,0.38)];
+  }
+  .btn-primary:active {
+    @apply translate-y-0 scale-95;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl border-[1.5px] border-slate-300/70 bg-white text-text text-[0.9rem] font-inter outline-none transition-all duration-200 placeholder:text-slate-400;
+  }
+  .input-base:focus {
+    @apply border-primary bg-white shadow-[0_0_0_3px_rgba(0,87,184,0.12)];
+  }
+
+  .card-hover {
+    @apply transition-all duration-[250ms] ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-br from-primary to-primary-light bg-clip-text text-transparent;
+  }
+}
